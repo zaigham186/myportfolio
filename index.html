@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Portfolio Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: black;
+            color: white;
+        }
+
+        header {
+            margin-top: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 9%;
+            background-color: transparent;
+            filter: drop-shadow(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 3rem;
+            color: #b74b4b;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        nav a {
+            font-size: 1.8rem;
+            color: white;
+            margin-left: 4rem;
+            transition: 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b74b4b;
+            border-bottom: 3px solid #b74b4b;
+        }
+
+        #menu-icon {
+            font-size: 3.6rem;
+            color: #b74b4b;
+            display: none;
+            cursor: pointer;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8rem;
+            background-color: black;
+        }
+
+        .home-content h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .home-content h3 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .home-content p {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+        }
+
+        span {
+            color: #b74b4b;
+        }
+
+        .home-img img {
+            width: 32vw;
+            border-radius: 50%;
+            box-shadow: 0 0 25px #b74b4b;
+            cursor: pointer;
+            transition: 0.2s linear;
+        }
+
+        .home-img img:hover {
+            transform: scale(1.05);
+        }
+
+        .social-icon a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 4rem;
+            height: 4rem;
+            background: transparent;
+            border: 0.2rem solid #b74b4b;
+            font-size: 2rem;
+            border-radius: 50%;
+            color: #b74b4b;
+            margin: 3rem 1.5rem 3rem 0;
+            transition: 0.5s ease;
+        }
+
+        .social-icon a:hover {
+            background: #b74b4b;
+            color: white;
+            box-shadow: 0 0 1rem #b74b4b;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.8rem;
+            background: #b74b4b;
+            border-radius: 4rem;
+            font-size: 1.6rem;
+            color: white;
+            letter-spacing: 0.1rem;
+            font-weight: 600;
+            transition: 0.5s ease;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 1rem #b74b4b;
+        }
+
+        /* Services Section */
+        .services {
+            background: black;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 4.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 2rem;
+        }
+
+        .services-box {
+            background: #161616;
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            text-align: center;
+            transition: 0.5s ease;
+        }
+
+        .services-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 1rem #b74b4b;
+        }
+
+        .services-box i {
+            font-size: 7rem;
+            color: #b74b4b;
+            margin-bottom: 1rem;
+        }
+
+        .services-box h4 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .services-box p {
+            font-size: 1.6rem;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: black;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 2rem;
+        }
+
+        .skills-box {
+            background: #161616;
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            text-align: center;
+            transition: 0.5s ease;
+        }
+
+        .skills-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 1rem #b74b4b;
+        }
+
+        .skills-box i {
+            font-size: 7rem;
+            color: #b74b4b;
+            margin-bottom: 1rem;
+        }
+
+        .skills-box img {
+            width: 7rem;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+
+        .skills-box h4 {
+            font-size: 2.5rem;
+        }
+
+        /* Education and Experience */
+        .education, .experience {
+            background: black;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 120rem;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 0.6rem;
+            background: #b74b4b;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -0.3rem;
+        }
+
+        .timeline-container {
+            padding: 1rem 4rem;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-container.left {
+            left: 0;
+        }
+
+        .timeline-container.right {
+            left: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2rem;
+            height: 2rem;
+            right: -1rem;
+            background: #161616;
+            border: 0.4rem solid #b74b4b;
+            top: 1.5rem;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .right::after {
+            left: -1rem;
+        }
+
+        .timeline-content {
+            padding: 2rem 3rem;
+            background: #161616;
+            position: relative;
+            border-radius: 0.6rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            font-size: 1.6rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: black;
+        }
+
+        .contact form {
+            max-width: 70rem;
+            margin: 1rem auto;
+            text-align: center;
+        }
+
+        .contact form .input-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact form .input-box input,
+        .contact form textarea {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.6rem;
+            color: white;
+            background: #161616;
+            border-radius: 0.8rem;
+            margin: 0.7rem 0;
+        }
+
+        .contact form .input-box input {
+            width: 49%;
+        }
+
+        .contact form textarea {
+            resize: none;
+        }
+
+        .contact form .btn {
+            margin-top: 2rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 995px) {
+            #menu-icon {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                right: -100%;
+                width: 50%;
+                padding: 1rem 3%;
+                background: #161616;
+                border-top: 0.1rem solid rgba(0,0,0,0.2);
+                box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.2);
+                transition: 0.3s ease;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav a {
+                display: block;
+                font-size: 2rem;
+                margin: 3rem 0;
+            }
+
+            nav a:hover,
+            nav a.active {
+                padding: 1rem;
+                border-radius: 0.5rem;
+                border-bottom: 0.5rem solid #b74b4b;
+            }
+
+            .home {
+                flex-direction: column;
+                gap: 4rem;
+            }
+
+            .home-img img {
+                width: 50vw;
+            }
+
+            .timeline::after {
+                left: 3.1rem;
+            }
+
+            .timeline-container {
+                width: 100%;
+                padding-left: 7rem;
+                padding-right: 2.5rem;
+            }
+
+            .timeline-container.right {
+                left: 0;
+            }
+
+            .timeline-container::after {
+                left: 1.9rem;
+            }
+
+            .right::after {
+                left: 1.9rem;
+            }
+
+            .contact form .input-box input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 55%;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            section {
+                padding: 10rem 5% 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo">Portfolio</a>
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#services">Services</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h1>Hi, It's <span>Zaigham</span></h1>
+            <h3 class="typing-text">I'm a <span>Frontend Developer</span></h3>
+            <p>A front-end developer is a professional who specializes in building and maintaining websites and web applications. Their work involves front-end  development, depending on their specialization. Skills: HTML, CSS, and JavaScript; Frameworks like React, Angular; Responsive design and accessibility.</p>
+            <div class="social-icon">
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <a href="#contact" class="btn">Hire Me</a>
+        </div>
+        <div class="home-img">
+            <img src="IMG_20230422_160604_580.jpg" alt="Zaigham">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="heading">Services</h2>
+        <div class="services-container">
+            <div class="services-box">
+                <i class="fa-solid fa-code"></i>
+                <h4>Web Development</h4>
+                <p>Building responsive and modern websites using HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="services-box">
+                <i class="fa-solid fa-palette"></i>
+                <h4>UI/UX Design</h4>
+                <p>Creating intuitive and user-friendly interfaces with a focus on user experience.</p>
+            </div>
+            <div class="services-box">
+                <i class="fa-solid fa-mobile-alt"></i>
+                <h4>Responsive Design</h4>
+                <p>Ensuring websites work seamlessly across all devices and screen sizes.</p>
+            </div>
+            <div class="services-box">
+                <i class="fa-brands fa-wordpress"></i>
+                <h4>WordPress Development</h4>
+                <p>Creating and customizing WordPress websites with themes and plugins.</p>
+            </div>
+            <div class="services-box">
+                <i class="fa-solid fa-paintbrush"></i>
+                <h4>Front End Design</h4>
+                <p>Designing visually appealing and interactive front-end interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2 class="heading">Skills</h2>
+        <div class="skills-container">
+            <div class="skills-box">
+                <i class="fa-brands fa-html5"></i>
+                <h4>HTML5</h4>
+            </div>
+            <div class="skills-box">
+                <i class="fa-brands fa-css3-alt"></i>
+                <h4>CSS3</h4>
+            </div>
+            <div class="skills-box">
+                <i class="fa-brands fa-js"></i>
+                <h4>JavaScript</h4>
+            </div>
+            <div class="skills-box">
+                <i class="fa-brands fa-react"></i>
+                <h4>React</h4>
+            </div>
+            
+            <div class="skills-box">
+                <i class="fa-brands fa-bootstrap"></i>
+                <h4>Bootstrap</h4>
+            </div>
+            <div class="skills-box">
+                <img src="OIP.jpg" alt="Tailwind CSS">
+                <h4>Tailwind CSS</h4>
+            </div>
+            <div class="skills-box">
+                <i class="fa-brands fa-wordpress"></i>
+                <h4>WordPress</h4>
+            </div>
+            <div class="skills-box">
+                <i class="fa-solid fa-robot"></i>
+                <h4>Gen AI</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="education" id="education">
+        <h2 class="heading">Education</h2>
+        <div class="timeline">
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <h3>Bachelor's in Computer Science</h3>
+                    <p>Uet peshawar, 2024 - 2028</p>
+                    <p>Focused on web technologies and software development.</p>
+                </div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <h3>islamia college peshawar</h3>
+                    <p>School Name, 2022 - 2024</p>
+                    <p>Specialized in Science and Mathematics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <h2 class="heading">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <h3>Frontend Developer</h3>
+                    <p>Code club, 2025 - Present</p>
+                    <p>Developed and maintained client websites using modern frameworks.</p>
+                </div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <h3>Intern UI Developer</h3>
+                    <p>shaheer solution, 2023 - 2025</p>
+                    <p>Assisted in building responsive web applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact Us</h2>
+        <form action="#">
+            <div class="input-box">
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email Address">
+            </div>
+            <div class="input-box">
+                <input type="tel" placeholder="Mobile Number">
+                <input type="text" placeholder="Subject">
+            </div>
+            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+            <input type="submit" value="Send Message" class="btn">
+        </form>
+    </section>
+
+    <script>
+        const menuIcon = document.getElementById('menu-icon');
+        const nav = document.querySelector('nav');
+
+        menuIcon.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
