@@ -532,6 +532,65 @@
                 padding: 1.2rem;
             }
         }
+        /* Projects Section */
+.projects {
+    background: black;
+    padding: 10rem 9% 2rem;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 2.5rem;
+}
+
+.project-box {
+    background: #161616;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(183, 75, 75, 0.3);
+    transition: 0.4s ease;
+}
+
+.project-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #b74b4b;
+}
+
+.project-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+.project-box img:hover {
+    transform: scale(1.05);
+}
+
+.project-content {
+    padding: 2rem;
+    text-align: center;
+}
+
+.project-content h3 {
+    font-size: 2.2rem;
+    color: #b74b4b;
+    margin-bottom: 1rem;
+}
+
+.project-content p {
+    font-size: 1.5rem;
+    color: #ccc;
+    margin-bottom: 1.5rem;
+}
+
+.project-content .btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.4rem;
+}
+
+
     </style>
 </head>
 <body>
@@ -544,6 +603,7 @@
             <a href="#skills">Skills</a>
             <a href="#education">Education</a>
             <a href="#experience">Experience</a>
+            <a href="#projects">Project</a>
             <a href="#contact">Contact Us</a>
         </nav>
     </header>
@@ -676,6 +736,64 @@
             </div>
         </div>
     </section>
+<!-- Projects Section -->
+<section class="projects" id="projects">
+    <h2 class="heading">Projects</h2>
+    <div class="projects-container">
+
+        <div class="project-box">
+            <img src="ezy-ecommerce-website-template.jpg" alt="E-Commerce Website">
+            <div class="project-content">
+                <h3>E-Commerce Website</h3>
+                <p>A full-featured online store built using React, Tailwind CSS, and Firebase for real-time data.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-box">
+            <img src="Annotation 2025-11-08 121112.jpg" alt="Expense Tracker">
+            <div class="project-content">
+                <h3>Expense Tracker</h3>
+                <p>A modern and responsive expense tracker application built with React and Tailwind CSS.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-box">
+            <img src="Annotation 2025-11-08 122452.jpg" alt="Food Delivery App">
+            <div class="project-content">
+                <h3>Food Delivery App</h3>
+                <p>A React Native-based app allowing users to browse restaurants, add items, and track orders.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+       <div class="project-box">
+       <img src="Annotation 2025-11-08 123450.jpg" alt="Project Title">
+       <div class="project-content">
+         <h3>banking management system</h3>
+        <p>i have build this banking management system using HTML CSS and JavaScript.</p>
+        <a href="https://yourprojectlink.com" class="btn">View Project</a>
+       </div>
+       </div>
+       <div class="project-box">
+        <img src="Annotation 2025-11-08 123808.jpg" alt="Project Title">
+        <div class="project-content">
+        <h3>pyramids consultancy website</h3>
+        <p> i have build this pyramids consultancy website using next.js and tailwind CSS.</p>
+        <a href="https://pyramids-website-1ent.vercel.app/" class="btn">View Project</a>
+       </div>
+      </div>
+     <div class="project-box">
+    <img src="Annotation 2025-11-08 124243.jpg" alt="Project Title">
+    <div class="project-content">
+        <h3>Code club website</h3>
+        <p>i have build this code club website using react and node.js.</p>
+        <a href="https://codeclub.tech/" class="btn">View Project</a>
+    </div>
+    </div>
+
+    </div>
+</section>
 
     <section class="contact" id="contact">
         <h2 class="heading">Contact Us</h2>
